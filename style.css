@@ -1,0 +1,290 @@
+:root {
+  --concreto: #1c1c1e;
+  --muro: #2c2c2e;
+  --spray-amarelo: #ffd60a;
+  --spray-verde: #30d158;
+  --sangue: #ff3b30;
+  --giz: #f2f2f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--concreto);
+  background-image: 
+    radial-gradient(#3a3a3c 1px, transparent 1px),
+    radial-gradient(#111 1px, var(--concreto) 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--giz);
+  font-family: 'Space Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.flash-tiro {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.08s ease-out;
+}
+
+.fios-sp {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+.beat-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 10px 16px;
+  border: 1px solid var(--spray-amarelo);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  z-index: 100;
+  cursor: pointer;
+  color: var(--spray-amarelo);
+  font-family: 'Space Mono', monospace;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.beat-box:hover {
+  background: var(--spray-amarelo);
+  color: #000;
+}
+
+.pulso {
+  width: 10px;
+  height: 10px;
+  background-color: var(--sangue);
+  border-radius: 50%;
+}
+
+.pulso.tocando {
+  background-color: var(--spray-verde);
+  animation: batida 0.32s infinite alternate;
+}
+
+@keyframes batida {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 1; box-shadow: 0 0 12px var(--spray-verde); }
+}
+
+.muro-container {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(24, 24, 26, 0.9);
+  border-left: 6px solid var(--spray-amarelo);
+  padding: 35px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+  position: relative;
+  z-index: 2;
+}
+
+.tag-sp {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--spray-amarelo);
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+  display: inline-block;
+  transform: rotate(-2deg);
+  border-bottom: 2px dashed var(--spray-amarelo);
+}
+
+.estrofe {
+  margin-bottom: 35px;
+}
+
+.verso {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.verso:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.destaque-mancha {
+  color: var(--sangue);
+  font-weight: bold;
+}
+
+.destaque-historia {
+  color: var(--spray-amarelo);
+}
+
+.palavra-tiro {
+  color: var(--sangue);
+  font-weight: bold;
+  border-bottom: 2px dotted var(--sangue);
+  padding: 0 4px;
+  cursor: crosshair;
+  display: inline-block;
+  transition: transform 0.1s;
+}
+
+.palavra-tiro:hover {
+  background: rgba(255, 59, 48, 0.2);
+  transform: scale(1.1);
+}
+
+.bala-efeito:hover {
+  color: var(--sangue);
+  text-shadow: 2px 2px 0px #000;
+}
+
+.tremor-ativo {
+  animation: tremor 0.25s ease-in-out;
+}
+
+@keyframes tremor {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-1deg); }
+  50% { transform: translateX(6px) rotate(1deg); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.pano-efeito {
+  filter: blur(2.5px);
+  opacity: 0.6;
+}
+
+.pano-efeito:hover, .pano-efeito.ativo {
+  filter: blur(0);
+  opacity: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.grafite-destaque {
+  font-family: 'Rubik Spray Paint', cursive;
+  font-size: 1.4rem;
+  color: var(--spray-amarelo);
+  letter-spacing: 1px;
+}
+
+.esgoto-efeito:hover {
+  color: #8e8e93;
+  border-bottom: 2px solid #555;
+}
+
+.roda-break {
+  display: inline-block;
+  font-family: 'Permanent Marker', cursive;
+  color: var(--spray-verde);
+  font-size: 1.35rem;
+  padding: 5px 12px;
+  border: 1px dashed var(--spray-verde);
+  margin: 5px 0;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.roda-break:hover, .roda-break.girar {
+  transform: rotate(360deg) scale(1.1);
+  background: rgba(48, 209, 88, 0.15);
+  box-shadow: 0 0 15px rgba(48, 209, 88, 0.4);
+}
+
+.final-interativo {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #444;
+  background: #141416;
+}
+
+.btn-escolha {
+  background: transparent;
+  border: 1px solid var(--giz);
+  color: var(--giz);
+  font-family: 'Permanent Marker', cursive;
+  padding: 8px 16px;
+  margin-right: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.btn-flores:hover {
+  background: var(--spray-verde);
+  color: #000;
+  border-color: var(--spray-verde);
+}
+
+.btn-tiros:hover {
+  background: var(--sangue);
+  color: #fff;
+  border-color: var(--sangue);
+}
+
+.resultado-texto {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  min-height: 28px;
+}
+
+.texto-flores {
+  color: var(--spray-verde);
+  font-family: 'Permanent Marker', cursive;
+}
+
+.marca-tiro {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #000 30%, var(--sangue) 60%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99;
+  animation: impacto 0.25s ease-out;
+}
+
+@keyframes impacto {
+  0% { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+.instrucao {
+  margin-top: 25px;
+  font-size: 0.75rem;
+  color: #8e8e93;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .verso { font-size: 1rem; }
+  .muro-container { padding: 20px; }
+}

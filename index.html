@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-Retrato no Concreto - Cyberpoesia SP</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="flash-tiro" id="flash"></div>
+
+  <svg class="fios-sp" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,10 Q720,90 1440,5" fill="none" stroke="#000" stroke-width="3"/>
+    <path d="M0,25 Q600,110 1440,20" fill="none" stroke="#000" stroke-width="2"/>
+    <path d="M0,5 Q800,60 1440,35" fill="none" stroke="#111" stroke-width="1.5"/>
+  </svg>
+
+  <button class="beat-box" id="btn-beat" onclick="toggleBreakbeat()">
+    <div class="pulso" id="pulso-led"></div>
+    <span id="beat-texto">▶ LIGAR BREAKBEAT</span>
+  </button>
+
+  <main class="muro-container" id="muro">
+    <div class="tag-sp">ZONA SUL / LESTE / NORTE / OESTE — SP</div>
+
+    <section class="estrofe">
+      <div class="verso bala-efeito">De jogo a jogo vou levando balas</div>
+      <div class="verso bala-efeito">e entre balas que vão ferindo a alma</div>
+      <div class="verso">que o torna a minha pessoa a <span class="destaque-mancha">mancha</span> de minha casa</div>
+      <div class="verso pano-efeito" onclick="this.classList.toggle('ativo')">onde não se lava, apenas se passa o pano</div>
+      <div class="verso">onde que eu fui chato, espasmos realidades</div>
+      <div class="verso">que fazem meu <span class="grafite-destaque">auto-retrato</span> das pessoas que</div>
+      <div class="verso esgoto-efeito">falam que viver num cubículo de casa do lado esgoto é fácil</div>
+    </section>
+
+    <section class="estrofe">
+      <div class="verso">mas para esse povo meu talento está inapto,</div>
+      <div class="verso">
+        no meio roda é só 
+        <span class="roda-break" onclick="this.classList.toggle('girar')">meia lua de compasso</span>,
+      </div>
+      <div class="verso destaque-historia">cada passo que eu faço é história</div>
+      <div class="verso">para quem pensa se um dia seu esforço</div>
+      
+      <div class="final-interativo">
+        <div>será recompensado por...</div>
+        <button class="btn-escolha btn-flores" onclick="revelarFinal('flores')">FLORES</button>
+        <button class="btn-escolha btn-tiros" onclick="revelarFinal('tiros')">OU...</button>
+        <div id="resultado-final" class="resultado-texto"></div>
+      </div>
+    </section>
+
+    <footer class="instrucao">
+      [ LIGUE O BREAKBEAT NO TOPO • CLIQUE NA PALAVRA "TIROS" PARA DISPARAR • TOQUE NA RODA PARA GIRAR ]
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
